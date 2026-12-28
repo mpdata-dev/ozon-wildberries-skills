@@ -1,0 +1,17 @@
+{
+  "name": "ozon-wildberries-skills",
+  "owner": { "name": "mpdata", "url": "https://mpdata.dev" },
+  "metadata": {
+    "description": "Бесплатные навыки для продавцов на Ozon и Wildberries",
+    "version": "1.0.0",
+    "repository": "https://github.com/mpdata-dev/ozon-wildberries-skills"
+  },
+  "plugins": [
+    {
+      "name": "ozon-wildberries-skills",
+      "description": "Цены конкурентов, место в поиске, жалобы в отзывах, сравнение и разбор карточек, продавцы бренда, изменения в карточках. Для Ozon и Wildberries.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

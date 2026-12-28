@@ -1,0 +1,44 @@
+{
+  "sample": true,
+  "marketplace": "wb",
+  "id": "primer-2",
+  "fetched_at": "2026-12-27T06:30:00Z",
+  "product": {
+    "id": "primer-2",
+    "title": "Плед на диван 150х200, серый в полоску",
+    "url": null,
+    "brand": null,
+    "category": {
+      "name": "Пледы"
+    },
+    "availability": "in_stock",
+    "price_is_from": false,
+    "special_price_for": "wb_wallet",
+    "promotions": [],
+    "unknown": {},
+    "seller": {
+      "name": "Пледомур"
+    },
+    "price": 1390,
+    "special_price": 1348,
+    "rating": 4.8,
+    "image_count": 11,
+    "image_urls": [
+      "../photos/pled-3.jpg",
+      "../photos/primer-2-2.jpg",
+      "../photos/primer-2-3.jpg",
+      "../photos/primer-2-4.jpg",
+      "../photos/primer-2-5.jpg",
+      "../photos/primer-2-6.jpg",
+      "../photos/primer-2-7.jpg",
+      "../photos/primer-2-8.jpg",
+      "../photos/primer-2-9.jpg",
+      "../photos/primer-2-10.jpg",
+      "../photos/primer-2-11.jpg"
+    ],
+    "description": "Плед 150х200 см, плотность 300 г/м². Стирка при 30°.",
+    "characteristics": {
+      "Плотность": "300 г/м²"
+    }
+  }
+}

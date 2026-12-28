@@ -1,0 +1,41 @@
+{
+  "sample": true,
+  "marketplace": "wb",
+  "id": "primer-3",
+  "fetched_at": "2026-12-27T06:30:00Z",
+  "product": {
+    "id": "primer-3",
+    "title": "Плед лоскутный 150х200, накидка на кровать",
+    "url": null,
+    "brand": null,
+    "category": {
+      "name": "Пледы"
+    },
+    "availability": "in_stock",
+    "price_is_from": false,
+    "special_price_for": "wb_wallet",
+    "promotions": [],
+    "unknown": {},
+    "seller": {
+      "name": "Ворсунья"
+    },
+    "price": 1290,
+    "special_price": 1251,
+    "rating": 4.6,
+    "image_count": 8,
+    "image_urls": [
+      "../photos/pled-2.jpg",
+      "../photos/primer-3-2.jpg",
+      "../photos/primer-3-3.jpg",
+      "../photos/primer-3-4.jpg",
+      "../photos/primer-3-5.jpg",
+      "../photos/primer-3-6.jpg",
+      "../photos/primer-3-7.jpg",
+      "../photos/primer-3-8.jpg"
+    ],
+    "description": "Плед-покрывало 150х200 см.",
+    "characteristics": {
+      "Плотность": "200 г/м²"
+    }
+  }
+}

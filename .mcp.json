@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mpdata": {
+      "type": "http",
+      "url": "https://api.mpdata.dev/mcp"
+    }
+  }
+}

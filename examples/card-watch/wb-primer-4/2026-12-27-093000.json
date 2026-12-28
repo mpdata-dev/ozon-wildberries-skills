@@ -1,0 +1,47 @@
+{
+  "sample": true,
+  "marketplace": "wb",
+  "id": "primer-4",
+  "fetched_at": "2026-12-27T06:30:00Z",
+  "product": {
+    "id": "primer-4",
+    "title": "Комплект 2 пледа 150х200, чёрная клетка",
+    "url": null,
+    "brand": null,
+    "category": {
+      "name": "Пледы"
+    },
+    "availability": "in_stock",
+    "price_is_from": false,
+    "special_price_for": "wb_wallet",
+    "promotions": [],
+    "unknown": {},
+    "seller": {
+      "name": "Простынелла"
+    },
+    "price": 2490,
+    "special_price": 2415,
+    "rating": 4.9,
+    "image_count": 14,
+    "image_urls": [
+      "../photos/pled-4.jpg",
+      "../photos/primer-4-2.jpg",
+      "../photos/primer-4-3.jpg",
+      "../photos/primer-4-4.jpg",
+      "../photos/primer-4-5.jpg",
+      "../photos/primer-4-6.jpg",
+      "../photos/primer-4-7.jpg",
+      "../photos/primer-4-8.jpg",
+      "../photos/primer-4-9.jpg",
+      "../photos/primer-4-10.jpg",
+      "../photos/primer-4-11.jpg",
+      "../photos/primer-4-12.jpg",
+      "../photos/primer-4-13.jpg",
+      "../photos/primer-4-14.jpg"
+    ],
+    "description": "Два пледа 150х200 см.",
+    "characteristics": {
+      "Плотность": "280 г/м²"
+    }
+  }
+}
