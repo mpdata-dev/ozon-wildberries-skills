@@ -116,7 +116,7 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-2-dark.webp"><img src="docs/h-2-light.webp" width="28" align="center" alt="2"></picture>&nbsp; Подключите данные
 </h3>
 
-Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Бесплатно 1 000 кредитов в месяц, карта не нужна.
+Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Бесплатно 1 000 кредитов в месяц, без карты.
 
 В Claude Code ключ копировать не нужно: вставьте две команды, откроется браузер, подтвердите вход.
 
