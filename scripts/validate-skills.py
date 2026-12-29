@@ -35,8 +35,8 @@ for path in sorted(root.glob("skills/*/SKILL.md")):
     for key in ["name", "description"]:
         if not fm.get(key):
             errors.append(f"{rel}: missing {key}")
-    if len(str(fm.get("description", ""))) > 1024:
-        errors.append(f"{rel}: description is longer than 1024 chars")
+    if len(str(fm.get("description", "")).encode()) > 1024:
+        errors.append(f"{rel}: description is longer than 1024 bytes")
     body = text[text.find("\n---", 3) + 5:].strip()
     if not body:
         errors.append(f"{rel}: empty body")
