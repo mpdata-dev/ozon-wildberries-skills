@@ -53,7 +53,7 @@
 <main class="page">
 
 <div class="face">
-<div class="top"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M43 47 56 60" class="l" style="stroke-width:10"/><circle cx="28" cy="28" r="23"/><path class="wl" d="M28 39V18M19.5 26.5 28 18l8.5 8.5" style="stroke-width:5"/></svg><span>Место в поиске</span>{{#sample}}<span class="tag sample">Пример, всё выдумано</span>{{/sample}}<time>{{readAt}}, Москва</time></div>
+<div class="top"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M43 47 56 60" class="l" style="stroke-width:10"/><circle cx="28" cy="28" r="23"/><path class="wl" d="M28 39V18M19.5 26.5 28 18l8.5 8.5" style="stroke-width:5"/></svg><span>Место в поиске</span>{{#sample}}<span class="tag sample">Пример</span>{{/sample}}<time>{{readAt}}, Москва</time></div>
 <header class="hero">
   <div>
     <p class="about">{{#url}}<a href="{{url}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}<br>{{compared}}</p>
@@ -126,7 +126,7 @@
   <h2>Кто чаще всего в первых 20</h2>
   <div>
   <table class="table holders">
-    <thead><tr><th scope="col">Бренд или продавец</th><th scope="col" class="share">Карточка = одно место</th><th scope="col" class="num">Мест</th></tr></thead>
+    <thead><tr><th scope="col">Бренд или продавец</th><th scope="col" class="share">Клетка = одно место</th><th scope="col" class="num">Мест</th></tr></thead>
     <tbody>{{#holders}}<tr{{#own}} class="own"{{/own}}><th scope="row">{{name}}</th><td class="share">{{#has_units}}<span class="units">{{#units}}<i class="on"></i>{{/units}}</span>{{/has_units}}{{^has_units}}<span class="bar" style="width:{{width}}%"></span>{{/has_units}}</td><td class="num">{{places}}<small>{{share}}</small></td></tr>{{/holders}}</tbody>
   </table>
   <p class="note" style="margin-top:16px">{{holders_text}}</p>

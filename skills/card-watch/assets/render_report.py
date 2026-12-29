@@ -229,7 +229,7 @@ def build(folder: Path, only: frozenset[str], own: frozenset[str]) -> str:
             continue
         product = next((s["product"] for s in reversed(snapshots) if "product" in s), {})
         cards.append((check_card(snapshots), product))
-        sample = sample or snapshots[-1].get("sample", False)  # снимки из examples/, цифры в них выдуманы
+        sample = sample or snapshots[-1].get("sample", False)  # снимки из examples/
     if not cards:
         raise ValueError("В папке нет снимков этих карточек")
     if unknown := own - {str(check["id"]) for check, _ in cards}:

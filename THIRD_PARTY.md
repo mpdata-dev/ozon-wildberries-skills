@@ -17,12 +17,8 @@
 | `brand-sellers`, доказательства | [map-violation-monitor](https://github.com/CrawlerData/map-violation-monitor), CrawlerData | `de24284ead` | Файлы с датой и SHA-256, журнал CSV, `report` и `verify` |
 | `card-watch`, `assets/differ.py` | [amazon-listing-monitor](https://github.com/TrackIQ-HQ/trackiq-amazon-listing-monitor), TrackIQ | `7eb886ce1f` | Сравнение снимков, три группы полей, самопроверка, состав страницы |
 
-## Шрифты
+## Шрифты и значки
 
 [Unbounded](https://github.com/googlefonts/unbounded) и [Rubik](https://github.com/googlefonts/rubik), SIL OFL 1.1. Лежат в `skills/mpdata-api/assets/fonts.css` и вшиты в готовые страницы, набор букв сокращён. Лицензия: [FONTS-OFL.txt](skills/mpdata-api/assets/FONTS-OFL.txt).
-
-## Фото в примерах
-
-Пледы в `examples/` и на картинках README нарисованы генерацией изображений в декабре 2026 года. Таких товаров нет.
 
 Знаки Claude, Codex и Cursor на картинках взяты из [Simple Icons](https://simpleicons.org) (CC0) и принадлежат их владельцам.
