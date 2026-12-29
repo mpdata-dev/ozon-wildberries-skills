@@ -11,16 +11,16 @@
 
 # Навыки для продавцов на Ozon и Wildberries
 
-С этими навыками Claude, Codex и Cursor отвечают на вопросы о товарах Ozon и Wildberries: цены, отзывы, место в поиске. Навык — это готовая инструкция: с ней программа сама знает, что посмотреть и как посчитать.
+С этими навыками Claude, Codex и Cursor отвечают на вопросы о товарах Ozon и Wildberries: цены, отзывы, место в поиске. Навык — это готовая инструкция: с ней агент сам знает, что посмотреть и как посчитать.
 
-Здесь лежат семь навыков и [пять готовых отчётов](#primery). Откройте любой отчёт, прежде чем ставить.
+Здесь лежат семь навыков и [пять готовых отчётов](https://github.com/mpdata-dev/ozon-wildberries-skills#primery). Откройте любой отчёт, прежде чем ставить.
 
 ```bash
 npx skills add mpdata-dev/ozon-wildberries-skills --yes
 ```
 
 <p align="center">
-  <a href="#ustanovka"><img src="docs/button.webp" width="429" alt="Поставить за три шага"></a>
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-skills#ustanovka"><img src="docs/button.webp" width="429" alt="Поставить за три шага"></a>
 </p>
 <p align="center">
   <picture>
@@ -34,10 +34,8 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 <a name="karty"></a>
 
 <h2>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-cards-dark.webp"><img src="docs/h-cards-light.webp" width="34" align="center" alt=""></picture>&nbsp; Выберите карту
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-cards-dark.webp"><img src="docs/h-cards-light.webp" width="34" align="center" alt=""></picture>&nbsp; Выберите задачу
 </h2>
-
-Чтобы узнать, как навык считает, нажмите на карту.
 
 <p align="center">
   <a href="skills/competitor-prices/SKILL.md"><picture><source media="(max-width: 600px)" srcset="docs/skill-prices-phone.webp"><img src="docs/skill-prices.webp" width="411" alt="Цены. Кто сегодня стал дешевле? Пледомур: было 1 390 ₽, стало 1 190 ₽."></picture></a>
@@ -47,10 +45,8 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
   <a href="skills/card-roast/SKILL.md"><picture><source media="(max-width: 600px)" srcset="docs/skill-roast-phone.webp"><img src="docs/skill-roast.webp" width="411" alt="Прожарка. Первое фото не показывает размер, виден только край с бахромой. Снимите плед на диване рядом с человеком."></picture></a>
   <a href="skills/brand-sellers/SKILL.md"><picture><source media="(max-width: 600px)" srcset="docs/skill-brand-phone.webp"><img src="docs/skill-brand.webp" width="411" alt="Бренд. Кто продаёт мой бренд дешевле 1 490 ₽? Клетенка, не ваш: 1 090 ₽."></picture></a>
   <a href="skills/card-watch/SKILL.md"><picture><source media="(max-width: 600px)" srcset="docs/skill-watch-phone.webp"><img src="docs/skill-watch.webp" width="411" alt="Правки. Что изменилось в карточке со вчера? Название стало короче, фото было 5, стало 4."></picture></a>
-  <a href="#primery"><picture><source media="(max-width: 600px)" srcset="docs/skill-examples-phone.webp"><img src="docs/skill-examples.webp" width="411" alt="Готовые страницы. Откройте пять примеров, ключ не нужен."></picture></a>
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-skills#primery"><picture><source media="(max-width: 600px)" srcset="docs/skill-examples-phone.webp"><img src="docs/skill-examples.webp" width="411" alt="Готовые страницы. Откройте пять примеров, ключ не нужен."></picture></a>
 </p>
-
-<p align="center">Товары, магазины и цифры на картинках выдуманы.</p>
 
 | Что сделать | Как спросить |
 |---|---|
@@ -58,7 +54,7 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 | **[Место](skills/search-place/SKILL.md)**<br>Посмотрите своё место по каждому запросу и трёх конкурентов над вами. На WB место считаем без рекламы, на Ozon вместе с ней | «На каком я месте на ВБ по запросу „плед 150х200“? <ссылка>» |
 | **[Жалобы](skills/review-complaints/SKILL.md)**<br>Узнайте, за что вам ставят низкие оценки, не читая отзывы подряд | «На что жалуются покупатели этого товара и двух конкурентов? <ссылки>» |
 | **[Сравнение](skills/card-compare/SKILL.md)**<br>Поставьте свою карточку рядом с чужой и увидите, что исправить первым | «Сравни мою карточку с тремя конкурентами: <ссылка>» |
-| **[Прожарка](skills/card-roast/SKILL.md)**<br>Прожарьте карточку, пока это не сделал покупатель | «Прожарь карточку <ссылка>» |
+| **[Прожарка](skills/card-roast/SKILL.md)**<br>Узнайте, что в карточке работает, а что мешает покупать | «Прожарь карточку <ссылка>» |
 | **[Бренд](skills/brand-sellers/SKILL.md)**<br>Узнайте, кто продаёт ваш бренд дешевле минимальной цены. Claude Code сохранит ответы площадки с датой | «Кто продаёт бренд „…“ на Озоне дешевле 1 490 ₽? Мои продавцы: …» |
 | **[Правки](skills/card-watch/SKILL.md)**<br>Запомните карточки сегодня, а завтра спросите и получите только то, что в них изменилось | «Запомни эти карточки: <ссылки>» |
 
@@ -116,9 +112,9 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-2-dark.webp"><img src="docs/h-2-light.webp" width="28" align="center" alt="2"></picture>&nbsp; Подключите данные
 </h3>
 
-Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Бесплатно 1 000 кредитов в месяц, без карты.
+Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). 1 000 кредитов в месяц бесплатно, без карты.
 
-В Claude Code ключ копировать не нужно: вставьте две команды, откроется браузер, подтвердите вход.
+В Claude Code ключ копировать не нужно: вставьте две команды. Откроется кабинет: войдите и нажмите «Разрешить».
 
 ```bash
 claude mcp add --scope user --transport http mpdata https://api.mpdata.dev/mcp
@@ -130,8 +126,9 @@ claude mcp login mpdata
 
 ```bash
 codex mcp add mpdata --url https://api.mpdata.dev/mcp
-codex mcp login mpdata
 ```
+
+Откроется кабинет: войдите и нажмите «Разрешить». Если браузер не открылся, выполните `codex mcp login mpdata`.
 
 </details>
 
@@ -145,7 +142,7 @@ codex mcp login mpdata
   "mcpServers": {
     "mpdata": {
       "url": "https://api.mpdata.dev/mcp",
-      "headers": { "Authorization": "Bearer ваш ключ" }
+      "headers": { "Authorization": "Bearer ваш-ключ" }
     }
   }
 }
@@ -159,27 +156,18 @@ codex mcp login mpdata
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-3-dark.webp"><img src="docs/h-3-light.webp" width="28" align="center" alt="3"></picture>&nbsp; Спросите
 </h3>
 
-Откройте программу из той же папки, начните новый разговор и дайте ссылку на товар: «Прожарь карточку <ссылка>».
+Откройте агента в той же папке, начните новый разговор и дайте ссылку на товар: «Прожарь карточку <ссылка>».
 
 > [!TIP]
-> Открывайте программу каждый раз из одной папки. Там навыки хранят прошлые цены и места и со второго раза покажут, что сдвинулось.
+> Открывайте агента каждый раз в одной папке. Там навыки хранят прошлые цены и места и со второго раза покажут, что изменилось.
 
 <a name="kredity"></a>
 
 <h2>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-free-dark.webp"><img src="docs/h-free-light.webp" width="34" align="center" alt=""></picture>&nbsp; На что хватит бесплатно
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-free-dark.webp"><img src="docs/h-free-light.webp" width="34" align="center" alt=""></picture>&nbsp; Сколько стоят запросы
 </h2>
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/enough-phone-dark.webp">
-  <source media="(max-width: 600px)" srcset="docs/enough-phone-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/enough-dark.webp">
-  <img src="docs/enough-light.webp" width="100%" alt="1 000 кредитов на Wildberries хватит на что-то одно: 142 прожарки рядом с тремя конкурентами, 100 проверок, что изменилось в 10 карточках, 66 разборов жалоб вместе с двумя конкурентами или 50 сверок цен на 20 товаров.">
-</picture>
-
-<br>
-
-Навыки бесплатные. Кредиты уходят на данные с Ozon и Wildberries и только тогда, когда вы спросите. На Ozon те же задачи обычно стоят в полтора-три раза больше. 1 000 бесплатных возвращаются раз в месяц, дата видна [в кабинете](https://app.mpdata.dev/billing), для большего есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Программу с ИИ, например Claude, вы оплачиваете отдельно.
+Навыки бесплатные. Кредиты уходят на данные с Ozon и Wildberries и только тогда, когда вы спросите. 1 000 кредитов в месяц бесплатно, без карты. Дата обновления видна [в кабинете](https://app.mpdata.dev/billing), для большего есть [тарифы](https://mpdata.dev/pricing/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Агента, например Claude, вы оплачиваете отдельно.
 
 <details>
 <summary><b>Сколько примерно стоит задача на Ozon и Wildberries</b></summary>
@@ -206,9 +194,9 @@ codex mcp login mpdata
 </h2>
 
 <details>
-<summary><b>Почему программа не видит навыки?</b></summary>
+<summary><b>Почему агент не видит навыки?</b></summary>
 
-- Проверьте, что открыли её из той папки, где запускали команду
+- Проверьте, что открыли его в той папке, где запускали команду
 - Начните новый разговор: в старом новых навыков нет
 - Если ничего не помогло, запустите команду ещё раз
 

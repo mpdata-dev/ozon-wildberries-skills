@@ -46,7 +46,7 @@
 <main class="page">
 
 <div class="face">
-<div class="top"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H32L18.5 59.5A2 2 0 0 1 15 58V48h-1A10 10 0 0 1 4 38V16A10 10 0 0 1 14 6Z"/><path class="wl" d="M32 16v13" style="stroke-width:6.5"/><circle cx="32" cy="38.5" r="3.8" class="w"/></svg><span>Жалобы в отзывах</span>{{#sample}}<span class="tag sample">Пример, всё выдумано</span>{{/sample}}<time>{{readAt}}, Москва</time></div>
+<div class="top"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H32L18.5 59.5A2 2 0 0 1 15 58V48h-1A10 10 0 0 1 4 38V16A10 10 0 0 1 14 6Z"/><path class="wl" d="M32 16v13" style="stroke-width:6.5"/><circle cx="32" cy="38.5" r="3.8" class="w"/></svg><span>Жалобы в отзывах</span>{{#sample}}<span class="tag sample">Пример</span>{{/sample}}<time>{{readAt}}, Москва</time></div>
 <header class="hero">
   <div>
     <p class="about">{{#url}}<a href="{{url}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}<br>{{subtitle}}</p>
@@ -65,7 +65,7 @@
   <p class="note">{{based_on}}</p>
   {{#few_reviews}}<p class="note"><b>Мало данных.</b> {{few_reviews}}</p>{{/few_reviews}}
   <div class="rank">
-  {{#has_own}}<div class="head" aria-hidden="true"><div class="row"><span>Жалоба</span><span>Карточка = один отзыв</span><span>Отзывов</span><span>Пора чинить</span></div></div>{{/has_own}}
+  {{#has_own}}<div class="head" aria-hidden="true"><div class="row"><span>Жалоба</span><span>Клетка = один отзыв</span><span>Отзывов</span><span>Пора чинить</span></div></div>{{/has_own}}
   {{#groups}}
   {{#more}}<details class="fold"><summary><b>{{more}}</b></summary><div class="fold-body">{{/more}}
   {{#rows}}
