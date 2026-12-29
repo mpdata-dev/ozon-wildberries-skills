@@ -167,7 +167,7 @@ codex mcp add mpdata --url https://api.mpdata.dev/mcp
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-free-dark.webp"><img src="docs/h-free-light.webp" width="34" align="center" alt=""></picture>&nbsp; Сколько стоят запросы
 </h2>
 
-Навыки бесплатные. Кредиты уходят на данные с Ozon и Wildberries и только тогда, когда вы спросите. 1 000 кредитов в месяц бесплатно, без карты. Дата обновления видна [в кабинете](https://app.mpdata.dev/billing), для большего есть [тарифы](https://mpdata.dev/pricing/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Агента, например Claude, вы оплачиваете отдельно.
+Навыки бесплатные. Кредиты уходят на данные с Ozon и Wildberries и только тогда, когда вы спросите. 1 000 кредитов в месяц бесплатно, без карты. Дата обновления указана в кабинете на странице [«Оплата»](https://app.mpdata.dev/billing), для большего есть [тарифы](https://mpdata.dev/pricing/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Агента, например Claude, вы оплачиваете отдельно.
 
 <details>
 <summary><b>Сколько примерно стоит задача на Ozon и Wildberries</b></summary>
