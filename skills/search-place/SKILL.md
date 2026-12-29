@@ -4,7 +4,7 @@ description: "Находит, на каком месте товар в поис�
 license: MIT
 allowed-tools: Read mcp__mpdata mcp__plugin_ozon-wildberries-skills_mpdata Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" *) Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/render_report.py *)
 metadata:
-  author: mpdata
+  author: MPData
   version: "1.0.0"
 ---
 

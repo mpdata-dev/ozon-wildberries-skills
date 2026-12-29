@@ -15,7 +15,7 @@ hooks:
         - type: command
           command: 'for d in "$CLAUDE_PLUGIN_ROOT/../mpdata-api" "$CLAUDE_PLUGIN_ROOT/skills/mpdata-api"; do f="$d/scripts/save_answer.py"; [ -f "$f" ] && exec python3 "$f" brand-sellers offers cards prices search sellers; done; exit 0'
 metadata:
-  author: mpdata
+  author: MPData
   version: "1.0.0"
 ---
 

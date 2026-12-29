@@ -1,6 +1,6 @@
 {
   "name": "ozon-wildberries-skills",
-  "owner": { "name": "mpdata", "url": "https://mpdata.dev" },
+  "owner": { "name": "MPData", "url": "https://mpdata.dev" },
   "metadata": {
     "description": "Бесплатные навыки для продавцов на Ozon и Wildberries",
     "version": "1.0.0",

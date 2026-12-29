@@ -4,7 +4,7 @@ description: "Проверяет цены и остатки конкуренто
 license: MIT
 allowed-tools: Read mcp__mpdata mcp__plugin_ozon-wildberries-skills_mpdata
 metadata:
-  author: mpdata
+  author: MPData
   version: "1.0.0"
 ---
 

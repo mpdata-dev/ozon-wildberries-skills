@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Записывает ответ mpdata в файл сразу после вызова, без участия модели.
+"""Записывает ответ MPData в файл сразу после вызова, без участия модели.
 
 Claude Code запускает его сам: так настроены hooks в навыках brand-sellers, card-watch и review-complaints.
 
