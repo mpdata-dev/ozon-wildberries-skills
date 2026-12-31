@@ -208,8 +208,22 @@ def parse_offers(record: dict, file: Path, source: Source) -> list[Offer]:
     return offers
 
 
+def _merge(old: Offer, new: Offer) -> Offer:
+    """Два ответа об одном предложении: прочитанное раньше не затирается пропуском. Цена остаётся со своим источником."""
+    priced = new if new.price is not None else old
+    kept = ("title", "url", "condition", "seller_id", "seller_name", "legal_name", "inn", "ogrn")
+    return replace(
+        new,
+        price=priced.price,
+        price_source=priced.price_source,
+        price_file=priced.price_file,
+        special_price=old.special_price if new.special_price is None else new.special_price,
+        **{name: getattr(new, name) or getattr(old, name) for name in kept},
+    )
+
+
 class Answers:
-    """Все ответы одной проверки: списки продавцов, карточки предложений и реквизиты."""
+    """Все ответы одной проверки: списки продавцов, дочитанные предложения и реквизиты."""
 
     def __init__(self, records: dict[Path, dict]) -> None:
         self.records = records
@@ -218,27 +232,19 @@ class Answers:
         for file, record in records.items():
             if record["source"] in ("prices", "cards"):
                 for row in parse_offers(record, file, Source.CARD if record["source"] == "cards" else Source.PRICES):
-                    earlier = self._details.get((row.marketplace, row.offer_id))
-                    if earlier is None or row.price is not None or earlier.price is None:
-                        self._details[(row.marketplace, row.offer_id)] = row
+                    key = (row.marketplace, row.offer_id)
+                    earlier = self._details.get(key)
+                    self._details[key] = row if earlier is None else _merge(earlier, row)
             if record["source"] == "sellers":
                 for seller in (record.get("answer") or {}).get("sellers") or []:
                     self._sellers[(record["marketplace"], str(seller["id"]))] = seller
 
     def complete(self, offer: Offer) -> Offer:
-        """Дописывает цену из карточки и реквизиты, если их нет в самом списке. Прочитанного не меняет."""
+        """Дописывает из дочитанных ответов цену, продавца и реквизиты, если их нет в самом списке. Прочитанного не меняет."""
         detail = self._details.get((offer.marketplace, offer.offer_id))
         if detail:
-            offer = replace(
-                offer,
-                title=offer.title or detail.title,
-                condition=offer.condition or detail.condition,
-                seller_id=offer.seller_id or detail.seller_id,
-                seller_name=offer.seller_name or detail.seller_name,
-                available=offer.available and detail.available,
-            )
-            if offer.price is None and detail.price is not None:
-                offer = replace(offer, price=detail.price, price_source=detail.source, price_file=detail.file)
+            merged = _merge(detail, offer)
+            offer = replace(merged, url=offer.url, special_price=offer.special_price, available=offer.available and detail.available)
         seller = self._sellers.get((offer.marketplace, offer.seller_id), {})
         return replace(
             offer,
@@ -290,7 +296,7 @@ def _violation(offer: Offer, kind: str, min_price: float | None, note: str = "")
 
 def _judge(brand: BrandInfo, answers: Answers, offers: list[Offer], min_price_of) -> dict:
     """Раскладывает предложения: кто не из списка, кто дешевле минимальной, что ещё прочитать."""
-    not_in_list, below, read_cards, read_sellers = [], [], [], []
+    not_in_list, below, no_price, no_seller, read_sellers = [], [], [], [], []
     for offer in offers:
         min_price = min_price_of(offer)
         own, own_differs = identify(offer, brand.own_sellers)
@@ -301,21 +307,23 @@ def _judge(brand: BrandInfo, answers: Answers, offers: list[Offer], min_price_of
 
         may_be_below = min_price is not None and offer.available and (offer.price is not None or offer.special_price is None or offer.special_price < min_price)
         if may_be_below and offer.price is None:
-            read_cards.append(offer.offer_id)
+            no_price.append(offer.offer_id)
         if may_be_below and offer.price is not None and offer.price < min_price:
             note = "" if identity in (Identity.CONFIRMED, Identity.UNLISTED) else identity.value
             below.append(_violation(offer, BELOW_MIN, min_price, note))
 
         if identity is not Identity.CONFIRMED:
             not_in_list.append(_violation(offer, identity.value, min_price, f"не совпали: {', '.join(differs)}" if differs else ""))
-            if not offer.seller_id and offer.offer_id not in read_cards and (may_be_below or identity is Identity.UNVERIFIED):
-                read_cards.append(offer.offer_id)
+            if not offer.seller_id and (may_be_below or identity is Identity.UNVERIFIED):
+                no_seller.append(offer.offer_id)
             if offer.seller_id and not answers.has_requisites(offer):
                 read_sellers.append(offer.seller_id)
     return {
         "not_in_list": not_in_list,
         "below_min_price": sorted(below, key=lambda v: -v["below_pct"]),
-        "read_cards": read_cards,
+        "no_price": no_price,
+        "no_seller": no_seller,
+        "read_offers": list(dict.fromkeys(no_price + no_seller)),
         # Сначала те, кто дешевле минимальной: их реквизиты нужнее.
         "read_sellers": sorted(dict.fromkeys(read_sellers), key=lambda number: number not in {v["seller_id"] for v in below}),
     }
@@ -599,7 +607,7 @@ def _selfcheck() -> None:
         assert [v["offer_id"] for v in part["below_min_price"]] == ["4", "3", "9", "2"]
         assert part["below_min_price"][0]["note"] == Identity.DIFFERENT.value
         # 5. цены нет совсем или видна только по карте: просим дочитать, и у разрешённого тоже
-        assert part["read_cards"] == ["7", "8"]
+        assert part["read_offers"] == part["no_price"] == ["7", "8"] and part["no_seller"] == []
         # 6. уценка отмечена, чужой товар отложен
         assert part["below_min_price"][2]["condition"] == "уценка" and [o["id"] for o in part["other_product"]] == ["10"]
 
@@ -607,20 +615,36 @@ def _selfcheck() -> None:
         shop.add("sellers", {"sellers": [{"id": "50", "inn": "999", "legal_name": "ИП Иванов Иван Иванович"}]}, seller_ids=["50"])
         assert ("Иванов", Identity.DIFFERENT.value) in sellers(shop.check()[0], "not_in_list")
 
-        # 8. цена дочитана из карточки: список не тронут, источник цены назван, verify проходит
+        # 8. цена дочитана по номерам: список не тронут, источник цены назван, verify проходит
         shop.save()
         assert verify(shop.folder) == (2, [])
         before = {p: p.read_bytes() for p in shop.folder.rglob("*.json")}
-        shop.add("cards", {"products": [offer(7, {}, price=1550), offer(8, {}, price=1450)]}, product_ids=["7", "8"])
+        shop.add("prices", {"products": [offer(7, {}, price=1550), offer(8, {}, price=1450)]}, product_ids=["7", "8"])
         part = shop.save()[0]
-        assert part["read_cards"] == [] and ("8", Source.CARD.value) in [(v["offer_id"], v["price_from"]) for v in part["below_min_price"]]
+        assert part["read_offers"] == [] and ("8", Source.PRICES.value) in [(v["offer_id"], v["price_from"]) for v in part["below_min_price"]]
         assert all(p.read_bytes() == raw for p, raw in before.items()) and verify(shop.folder)[1] == []
+        # цена и продавец из разных ответов складываются, пропуск прочитанное не затирает
+        shop.add("offers", {"products": [offer(11, {}, special_price=1000)]}, product_id="1")
+        shop.add("prices", {"products": [offer(11, {}, price=1350)]}, product_ids=["11"])
+        part = shop.check()[0]
+        assert part["no_price"] == [] and part["no_seller"] == part["read_offers"] == ["11"]
+        shop.add("cards", {"products": [offer(11, {"id": "10", "name": "Клетёнка"})]}, product_ids=["11"])
+        shop.add("prices", {"products": [offer(11, {})]}, product_ids=["11"])
+        part = shop.check()[0]
+        assert part["read_offers"] == [] and "11" not in [v["offer_id"] for v in part["not_in_list"] + part["below_min_price"]]
         # 9. повторный запуск на тех же ответах строк не удваивает
         rows = len(read_violations(shop.folder))
         shop.save()
         assert len(read_violations(shop.folder)) == rows
         # 10. формула в имени продавца обезврежена
         assert any(r["Продавец"] == "'=HYPERLINK(1)" for r in read_violations(shop.folder))
+        # цена в доказательствах остаётся со своим ответом, а не с карточкой или пустым повтором
+        shop.add("offers", {"products": [offer(12, {}, special_price=1000)]}, product_id="1")
+        priced = shop.add("prices", {"products": [offer(12, {}, price=1350)]}, product_ids=["12"])
+        shop.add("cards", {"products": [offer(12, {"id": "31", "name": "Чужой"})]}, product_ids=["12"])
+        shop.add("prices", {"products": [offer(12, {})]}, product_ids=["12"])
+        below = next(v for v in shop.check()[0]["below_min_price"] if v["offer_id"] == "12")
+        assert (below["seller_id"], below["price_from"], below["_price_file"]) == ("31", Source.PRICES.value, priced)
 
         # 11. второй день виден как повтор
         shop.clear()
