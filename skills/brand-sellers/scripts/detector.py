@@ -632,6 +632,12 @@ def _selfcheck() -> None:
         shop.add("prices", {"products": [offer(11, {})]}, product_ids=["11"])
         part = shop.check()[0]
         assert part["read_offers"] == [] and "11" not in [v["offer_id"] for v in part["not_in_list"] + part["below_min_price"]]
+        # 9. повторный запуск на тех же ответах строк не удваивает
+        rows = len(read_violations(shop.folder))
+        shop.save()
+        assert len(read_violations(shop.folder)) == rows
+        # 10. формула в имени продавца обезврежена
+        assert any(r["Продавец"] == "'=HYPERLINK(1)" for r in read_violations(shop.folder))
         # цена в доказательствах остаётся со своим ответом, а не с карточкой или пустым повтором
         shop.add("offers", {"products": [offer(12, {}, special_price=1000)]}, product_id="1")
         priced = shop.add("prices", {"products": [offer(12, {}, price=1350)]}, product_ids=["12"])
@@ -639,12 +645,6 @@ def _selfcheck() -> None:
         shop.add("prices", {"products": [offer(12, {})]}, product_ids=["12"])
         below = next(v for v in shop.check()[0]["below_min_price"] if v["offer_id"] == "12")
         assert (below["seller_id"], below["price_from"], below["_price_file"]) == ("31", Source.PRICES.value, priced)
-        # 9. повторный запуск на тех же ответах строк не удваивает
-        rows = len(read_violations(shop.folder))
-        shop.save()
-        assert len(read_violations(shop.folder)) == rows
-        # 10. формула в имени продавца обезврежена
-        assert any(r["Продавец"] == "'=HYPERLINK(1)" for r in read_violations(shop.folder))
 
         # 11. второй день виден как повтор
         shop.clear()
