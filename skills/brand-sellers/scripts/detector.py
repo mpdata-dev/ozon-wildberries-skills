@@ -243,19 +243,8 @@ class Answers:
         """Дописывает из дочитанных ответов цену, продавца и реквизиты, если их нет в самом списке. Прочитанного не меняет."""
         detail = self._details.get((offer.marketplace, offer.offer_id))
         if detail:
-            offer = replace(
-                offer,
-                title=offer.title or detail.title,
-                condition=offer.condition or detail.condition,
-                seller_id=offer.seller_id or detail.seller_id,
-                seller_name=offer.seller_name or detail.seller_name,
-                legal_name=offer.legal_name or detail.legal_name,
-                inn=offer.inn or detail.inn,
-                ogrn=offer.ogrn or detail.ogrn,
-                available=offer.available and detail.available,
-            )
-            if offer.price is None and detail.price is not None:
-                offer = replace(offer, price=detail.price, price_source=detail.source, price_file=detail.file)
+            merged = _merge(detail, offer)
+            offer = replace(merged, url=offer.url, special_price=offer.special_price, available=offer.available and detail.available)
         seller = self._sellers.get((offer.marketplace, offer.seller_id), {})
         return replace(
             offer,
@@ -643,6 +632,13 @@ def _selfcheck() -> None:
         shop.add("prices", {"products": [offer(11, {})]}, product_ids=["11"])
         part = shop.check()[0]
         assert part["read_offers"] == [] and "11" not in [v["offer_id"] for v in part["not_in_list"] + part["below_min_price"]]
+        # цена в доказательствах остаётся со своим ответом, а не с карточкой или пустым повтором
+        shop.add("offers", {"products": [offer(12, {}, special_price=1000)]}, product_id="1")
+        priced = shop.add("prices", {"products": [offer(12, {}, price=1350)]}, product_ids=["12"])
+        shop.add("cards", {"products": [offer(12, {"id": "31", "name": "Чужой"})]}, product_ids=["12"])
+        shop.add("prices", {"products": [offer(12, {})]}, product_ids=["12"])
+        below = next(v for v in shop.check()[0]["below_min_price"] if v["offer_id"] == "12")
+        assert (below["seller_id"], below["price_from"], below["_price_file"]) == ("31", Source.PRICES.value, priced)
         # 9. повторный запуск на тех же ответах строк не удваивает
         rows = len(read_violations(shop.folder))
         shop.save()
