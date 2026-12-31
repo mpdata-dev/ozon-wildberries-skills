@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ozon-wildberries-skills",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Семь навыков для продавцов на Ozon и Wildberries: цены конкурентов, место в поиске, жалобы в отзывах, сравнение и разбор карточек, продавцы бренда, изменения в карточках",
   "author": {
     "name": "MPData",
