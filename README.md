@@ -112,7 +112,7 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-2-dark.webp"><img src="docs/h-2-light.webp" width="28" align="center" alt="2"></picture>&nbsp; Подключите данные
 </h3>
 
-Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Есть бесплатный тариф, без карты.
+Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills). Есть бесплатный тариф, без карты.
 
 В Claude Code ключ копировать не нужно: вставьте две команды. Откроется кабинет: войдите и нажмите «Разрешить».
 
@@ -135,7 +135,7 @@ codex mcp add mpdata --url https://api.mpdata.dev/mcp
 <details>
 <summary><b>Cursor</b></summary>
 
-[Возьмите ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills) и добавьте в `~/.cursor/mcp.json`:
+[Возьмите ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills) и добавьте в `~/.cursor/mcp.json`:
 
 ```json
 {

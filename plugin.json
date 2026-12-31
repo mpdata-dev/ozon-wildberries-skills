@@ -5,9 +5,9 @@
   "description": "Семь навыков для продавцов на Ozon и Wildberries: цены конкурентов, место в поиске, жалобы в отзывах, сравнение и разбор карточек, продавцы бренда, изменения в карточках",
   "author": {
     "name": "MPData",
-    "url": "https://mpdata.dev"
+    "url": "https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills"
   },
-  "homepage": "https://mpdata.dev",
+  "homepage": "https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills",
   "repository": "https://github.com/mpdata-dev/ozon-wildberries-skills",
   "license": "MIT",
   "keywords": [
