@@ -112,7 +112,7 @@ npx skills add mpdata-dev/ozon-wildberries-skills --yes
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-2-dark.webp"><img src="docs/h-2-light.webp" width="28" align="center" alt="2"></picture>&nbsp; Подключите данные
 </h3>
 
-Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). 1 000 кредитов в месяц бесплатно, без карты.
+Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Есть бесплатный тариф, без карты.
 
 В Claude Code ключ копировать не нужно: вставьте две команды. Откроется кабинет: войдите и нажмите «Разрешить».
 
@@ -160,32 +160,6 @@ codex mcp add mpdata --url https://api.mpdata.dev/mcp
 
 > [!TIP]
 > Открывайте агента каждый раз в одной папке. Там навыки хранят прошлые цены и места и со второго раза покажут, что изменилось.
-
-<a name="kredity"></a>
-
-<h2>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-free-dark.webp"><img src="docs/h-free-light.webp" width="34" align="center" alt=""></picture>&nbsp; Сколько стоят запросы
-</h2>
-
-Навыки бесплатные. Кредиты уходят на данные с Ozon и Wildberries и только тогда, когда вы спросите. 1 000 кредитов в месяц бесплатно, без карты. Дата обновления указана в кабинете на странице [«Оплата»](https://app.mpdata.dev/billing), для большего есть [тарифы](https://mpdata.dev/pricing/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-skills). Агента, например Claude, вы оплачиваете отдельно.
-
-<details>
-<summary><b>Сколько примерно стоит задача на Ozon и Wildberries</b></summary>
-
-У товара две цены: по карте или кошельку и для всех.
-
-| Задача | Ozon | WB |
-|---|---:|---:|
-| Цены 20 товаров | 20, только цена по карте | 20, обе цены |
-| Цены 20 товаров вместе с ценой для всех | 60–80 | 20 |
-| Место по 10 запросам | 30 | 10–30 |
-| Жалобы на товар и двух конкурентов | 20 | 15 |
-| Сравнить 5 карточек | 20 | 10 |
-| Прожарить карточку и сравнить с тремя конкурентами | 17 | 7 |
-| Кто продаёт бренд, по одному товару | 25–50 | 10–15 |
-| Проверить, что изменилось в 10 карточках | 30 | 10 |
-
-</details>
 
 <a name="pomoshch"></a>
 

@@ -607,13 +607,13 @@ def _selfcheck() -> None:
         shop.add("sellers", {"sellers": [{"id": "50", "inn": "999", "legal_name": "ИП Иванов Иван Иванович"}]}, seller_ids=["50"])
         assert ("Иванов", Identity.DIFFERENT.value) in sellers(shop.check()[0], "not_in_list")
 
-        # 8. цена дочитана из карточки: список не тронут, источник цены назван, verify проходит
+        # 8. цена дочитана по номерам: список не тронут, источник цены назван, verify проходит
         shop.save()
         assert verify(shop.folder) == (2, [])
         before = {p: p.read_bytes() for p in shop.folder.rglob("*.json")}
-        shop.add("cards", {"products": [offer(7, {}, price=1550), offer(8, {}, price=1450)]}, product_ids=["7", "8"])
+        shop.add("prices", {"products": [offer(7, {}, price=1550), offer(8, {}, price=1450)]}, product_ids=["7", "8"])
         part = shop.save()[0]
-        assert part["read_cards"] == [] and ("8", Source.CARD.value) in [(v["offer_id"], v["price_from"]) for v in part["below_min_price"]]
+        assert part["read_cards"] == [] and ("8", Source.PRICES.value) in [(v["offer_id"], v["price_from"]) for v in part["below_min_price"]]
         assert all(p.read_bytes() == raw for p, raw in before.items()) and verify(shop.folder)[1] == []
         # 9. повторный запуск на тех же ответах строк не удваивает
         rows = len(read_violations(shop.folder))
