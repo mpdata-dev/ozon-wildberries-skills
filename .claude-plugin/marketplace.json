@@ -3,7 +3,7 @@
   "owner": { "name": "MPData", "url": "https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills" },
   "metadata": {
     "description": "Бесплатные навыки для продавцов на Ozon и Wildberries",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "repository": "https://github.com/mpdata-dev/ozon-wildberries-skills"
   },
   "plugins": [
