@@ -148,8 +148,6 @@ codex mcp add mpdata --url https://api.mpdata.dev/mcp
 }
 ```
 
-В чат ключ не присылайте.
-
 </details>
 
 <h3>
@@ -198,7 +196,7 @@ codex mcp add mpdata --url https://api.mpdata.dev/mcp
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/h-write-dark.webp"><img src="docs/h-write-light.webp" width="34" align="center" alt=""></picture>&nbsp; Не нашли нужного? Напишите нам
 </h2>
 
-Расскажите [на GitHub](https://github.com/mpdata-dev/ozon-wildberries-skills/issues), какой разбор пригодился, а в каком ошибка: исправим. Ключ не присылайте.
+Расскажите [на GitHub](https://github.com/mpdata-dev/ozon-wildberries-skills/issues), какой разбор пригодился, а в каком ошибка: исправим.
 
 <a href="https://github.com/mpdata-dev/ozon-wb-shop-scout">
   <picture>
