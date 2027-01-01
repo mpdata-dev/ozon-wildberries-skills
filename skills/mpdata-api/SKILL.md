@@ -88,7 +88,7 @@ metadata:
 | Ответ | Что делать |
 |---|---|
 | 401 `unauthorized` | Текст из раздела «Подключение». Повторять вызов незачем |
-| 402 `insufficient_credits` | Остановись и не повторяй вызов. Сначала покажи всё, что успел собрать. Потом скажи: «Кредиты закончились. [Докупить](https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills)» |
+| 402 `insufficient_credits` | Остановись и не повторяй вызов. Сначала покажи всё, что успел собрать. Потом скажи: «Не хватает кредитов. [Докупить](https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-skills)» |
 | Есть `retry_after_seconds` (429, 502–504) | Подожди столько и повтори тот же вызов, всего до трёх раз. Не помогло — назови товар непрочитанным |
 | `not_read` в ответе | Повтори вызов с этими номерами |
 | `not_found` | Проверь номер и площадку. Скажи человеку, какой номер не нашёлся |
